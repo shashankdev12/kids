@@ -1,0 +1,109 @@
+<div id="main">
+  <div class="container-fluid">
+    <div class="header-section">
+      <button class="back-btn wiggle-hover" routerLink="/home" (click)="playSound()">
+        ← Back
+      </button>
+      <h1 class="page-title rainbow-text bounce-in">🎓 Let's Learn English! 📚</h1>
+    </div>
+
+    <!-- Floating decorations -->
+    <div class="floating-shapes">
+      <div class="shape shape-1">🌟</div>
+      <div class="shape shape-2">📖</div>
+      <div class="shape shape-3">✏️</div>
+      <div class="shape shape-4">🎨</div>
+      <div class="shape shape-5">⭐</div>
+    </div>
+
+    <div class="learning-grid">
+      <div class="learning-card card-purple wiggle-hover" 
+           (click)="navigateTo('alphabets')" 
+           (mouseenter)="playHoverSound()">
+        <div class="card-sparkle">✨</div>
+        <div class="card-icon float">🔤</div>
+        <h2 class="card-title">Alphabets</h2>
+        <p class="card-description">Learn A to Z!</p>
+        <div class="card-stars">⭐⭐⭐</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 75%"></div>
+        </div>
+      </div>
+
+      <div class="learning-card card-blue wiggle-hover" 
+           (click)="navigateTo('words')" 
+           (mouseenter)="playHoverSound()">
+        <div class="card-sparkle">✨</div>
+        <div class="card-icon float">📝</div>
+        <h2 class="card-title">Words</h2>
+        <p class="card-description">Build vocabulary!</p>
+        <div class="card-stars">⭐⭐⭐</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 50%"></div>
+        </div>
+      </div>
+
+      <div class="learning-card card-green wiggle-hover" 
+           (click)="navigateTo('phonics')" 
+           (mouseenter)="playHoverSound()">
+        <div class="card-sparkle">✨</div>
+        <div class="card-icon float">🔊</div>
+        <h2 class="card-title">Phonics</h2>
+        <p class="card-description">Sound it out!</p>
+        <div class="card-stars">⭐⭐⭐</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 60%"></div>
+        </div>
+      </div>
+
+      <div class="learning-card card-orange wiggle-hover" 
+           (click)="navigateTo('reading')" 
+           (mouseenter)="playHoverSound()">
+        <div class="card-sparkle">✨</div>
+        <div class="card-icon float">📚</div>
+        <h2 class="card-title">Reading</h2>
+        <p class="card-description">Read stories!</p>
+        <div class="card-stars">⭐⭐⭐</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 40%"></div>
+        </div>
+      </div>
+
+      <div class="learning-card card-pink wiggle-hover" 
+           (click)="navigateTo('writing')" 
+           (mouseenter)="playHoverSound()">
+        <div class="card-sparkle">✨</div>
+        <div class="card-icon float">✍️</div>
+        <h2 class="card-title">Writing</h2>
+        <p class="card-description">Practice writing!</p>
+        <div class="card-stars">⭐⭐⭐</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 30%"></div>
+        </div>
+      </div>
+
+      <div class="learning-card card-red wiggle-hover" 
+           (click)="navigateTo('games')" 
+           (mouseenter)="playHoverSound()">
+        <div class="card-sparkle">✨</div>
+        <div class="card-icon float">🎮</div>
+        <h2 class="card-title">Fun Games</h2>
+        <p class="card-description">Play and learn!</p>
+        <div class="card-stars">⭐⭐⭐</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 85%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Achievement badges -->
+    <div class="achievements-section" *ngIf="showAchievements">
+      <h3 class="achievements-title">🏆 Your Achievements 🏆</h3>
+      <div class="badges">
+        <div class="badge">🌟</div>
+        <div class="badge">⭐</div>
+        <div class="badge">🎖️</div>
+      </div>
+    </div>
+  </div>
+</div>

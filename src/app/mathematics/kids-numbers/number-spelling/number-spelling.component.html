@@ -1,0 +1,80 @@
+<div id="main" [class.celebration]="showCelebration">
+  <div class="row">
+    <!-- Animated Number Display -->
+    <div class="number-display animate-bounce">
+      <div class="number-badge">{{currentNumber}}</div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="bottom-left" *ngIf="currentNumber<10">
+      <img [src]="currentImage" width="20%" class="middle number-image animate-scale" 
+           (click)="playNumberSound()"
+           (mouseenter)="onImageHover($event)"
+           (mouseleave)="onImageLeave($event)">
+    </div>
+
+    <div class="bottom-left" *ngIf="currentNumber>9">
+      <img [src]="currentImage" width="60%" class="first number-image animate-scale" 
+           (click)="playNumberSound()"
+           (mouseenter)="onImageHover($event)"
+           (mouseleave)="onImageLeave($event)">
+      <img [src]="secondImage" width="60%" class="second number-image animate-scale" 
+           (click)="playNumberSound()"
+           (mouseenter)="onImageHover($event)"
+           (mouseleave)="onImageLeave($event)">
+    </div>
+
+    <!-- Letter Spelling Display -->
+    <div class="all-words">
+      <img *ngFor="let item of wordAlpha; let i = index"
+           [src]="item.link" 
+           class="spelling letter-bounce animate-pop" 
+           [style.animation-delay.ms]="i * 100"
+           (click)="playLetterSound(i)"
+           (mouseenter)="onLetterHover($event)"
+           (mouseleave)="onLetterLeave($event)">
+    </div>
+
+    <!-- Word Display -->
+    <div class="word-display animate-fade">
+      <span class="word-text">{{word}}</span>
+    </div>
+
+    <!-- Interactive Buttons -->
+    <div class="top-left">
+      <a href="/number-dashboard" class="btn-back" (click)="playAudio()">
+        <img src="/assets/common/back.png"/>
+      </a>
+    </div>
+
+    <button class="btn-spell animate-pulse" (click)="spelling()">
+      <span>🔊 Say It!</span>
+    </button>
+
+    <!-- Navigation Buttons -->
+    <button class="previous btn-nav btn-nav-left" 
+            (click)="previous(currentNumber); playAudio()" 
+            *ngIf="currentNumber>0">
+      <img src="/assets/common/left-arrow.png" width="100%"/>
+    </button>
+
+    <button class="next btn-nav btn-nav-right" 
+            (click)="next(currentNumber); playAudio()" 
+            *ngIf="currentNumber<100">
+      <img src="/assets/common/right-arrow.png" width="100%"/>
+    </button>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" [style.width.%]="currentNumber"></div>
+      <div class="progress-text">{{currentNumber}} / 100</div>
+    </div>
+
+    <!-- Celebration Stars -->
+    <div class="stars" *ngIf="showCelebration">
+      <div class="star animate-star" *ngFor="let star of [1,2,3,4,5,6,7,8]" 
+           [style.left.%]="star * 12"
+           [style.animation-delay.ms]="star * 100">⭐</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="container" id="main">
+    <div class="row">
+      <div class="bottom-left">
+        <img src="/assets/common/background/sun.png" width="15%" class="sun">
+        <!-- <div id="pot"> -->
+          <img src="/assets/common/background/clouds.png" width="15%" class="cloud">
+        <!-- </div>     -->
+        <img [src]="Image1" width="20%" class="first">
+        <img src="/assets/maths/numberCount/minus.png" width="15%" class="plus">
+        <img [src]="Image2" width="20%" class="second">
+        <img src="/assets/maths/numberCount/equals.png" width="15%" class="equals">
+
+        <img [src]="Image3" width="20%" class="third" *ngIf="sum<10">
+        <img [src]="Image3" width="20%" class="third" *ngIf="sum>9">
+        <img [src]="Image4" width="20%" class="forth" *ngIf="sum>9">
+      </div>
+  
+      <div class="top-left">
+
+        <img src="/assets/common/back.png" (click)="ref.play()" width="6%"/>
+      </div>
+      <audio #ref src="/assets/sounds/next.mp3"></audio>
+  
+      <div class="previous" (click)="previous(currentNumber)" *ngIf="currentNumber>0">
+        <img src="/assets/common/left-arrow.png" (click)="ref.play()" width="6%"/>
+      </div>
+  
+      <div class="next" (click)="next(currentNumber)" *ngIf="currentNumber<100">
+        <img src="/assets/common/right-arrow.png" (click)="ref.play()" width="50%"/>
+      </div>
+    </div>
+  </div>

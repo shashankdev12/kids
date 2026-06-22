@@ -1,0 +1,240 @@
+#main {
+  background-image: url("/assets/common/background/main.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  width: 100%;
+  overflow: auto;
+  padding: 20px;
+  position: relative;
+}
+
+/* Fun animated header */
+.header-section {
+  text-align: center;
+  margin: 40px 0;
+  animation: slideDown 0.8s ease-out;
+}
+
+.fun-title {
+  font-size: clamp(2rem, 8vw, 4rem);
+  font-weight: bold;
+  color: #ff6b6b;
+  text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(0,0,0,0.2);
+  margin: 0;
+}
+
+.fun-title .bounce {
+  display: inline-block;
+  animation: bounce 1.5s infinite;
+}
+
+.fun-title .bounce:nth-child(2) { animation-delay: 0.1s; }
+.fun-title .bounce:nth-child(3) { animation-delay: 0.2s; }
+.fun-title .bounce:nth-child(4) { animation-delay: 0.3s; }
+.fun-title .bounce:nth-child(5) { animation-delay: 0.4s; }
+.fun-title .bounce:nth-child(7) { animation-delay: 0.5s; }
+.fun-title .bounce:nth-child(8) { animation-delay: 0.6s; }
+.fun-title .bounce:nth-child(9) { animation-delay: 0.7s; }
+.fun-title .bounce:nth-child(10) { animation-delay: 0.8s; }
+.fun-title .bounce:nth-child(11) { animation-delay: 0.9s; }
+
+/* Cards container */
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 20px;
+}
+
+/* Fun interactive cards */
+.fun-card {
+  position: relative;
+  width: 280px;
+  min-height: 320px;
+  border-radius: 30px;
+  padding: 40px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.card-success {
+  background: linear-gradient(135deg, #5cb85c 0%, #4cae4c 100%);
+}
+
+.card-warning {
+  background: linear-gradient(135deg, #f0ad4e 0%, #ec971f 100%);
+}
+
+.fun-card:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.fun-card:active {
+  transform: scale(0.95);
+}
+
+/* Card content */
+.card-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: wiggle 2s infinite;
+}
+
+.card-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: bold;
+  color: white;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.card-description {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  color: rgba(255,255,255,0.95);
+  font-weight: 500;
+}
+
+/* Sparkle decorations */
+.sparkle {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0;
+  animation: sparkle 2s infinite;
+}
+
+.sparkle-1 {
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.sparkle-2 {
+  top: 20%;
+  right: 15%;
+  animation-delay: 0.7s;
+}
+
+.sparkle-3 {
+  bottom: 15%;
+  left: 15%;
+  animation-delay: 1.4s;
+}
+
+/* Floating decorations */
+.floating-decoration {
+  position: fixed;
+  font-size: 40px;
+  animation: float 6s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.balloon {
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.star {
+  top: 20%;
+  right: 8%;
+  animation-delay: 2s;
+}
+
+.cloud {
+  bottom: 15%;
+  right: 10%;
+  animation-delay: 4s;
+}
+
+/* Animations */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design for tablets and phones */
+@media (max-width: 768px) {
+  .cards-container {
+    gap: 20px;
+    padding: 10px;
+  }
+  
+  .fun-card {
+    width: 90%;
+    max-width: 350px;
+    min-height: 280px;
+  }
+  
+  .header-section {
+    margin: 20px 0;
+  }
+  
+  .floating-decoration {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  #main {
+    padding: 10px;
+  }
+  
+  .fun-card {
+    width: 95%;
+    padding: 30px 20px;
+  }
+  
+  .card-icon {
+    font-size: 60px;
+  }
+}
+

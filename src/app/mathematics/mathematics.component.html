@@ -1,0 +1,90 @@
+<div id="main">
+  <div class="container-fluid">
+    <div class="content-wrapper">
+      <h1 class="page-title rainbow-text">🌟 Let's Learn Math! 🌟</h1>
+      
+      <div class="floating-shapes">
+        <div class="shape shape-1">⭐</div>
+        <div class="shape shape-2">�</div>
+        <div class="shape shape-3">🌈</div>
+        <div class="shape shape-4">✨</div>
+        <div class="shape shape-5">🎨</div>
+      </div>
+
+      <div class="cards-grid">
+        <a href="/number-dashboard" 
+           class="math-card card-purple" 
+           (mouseenter)="playSound()"
+           (click)="onCardClick('Pre Maths Concept', $event)">
+          <div class="card-sparkle">✨</div>
+          <div class="card-icon wiggle">🎯</div>
+          <h2 class="card-title">Pre Maths Concept</h2>
+          <p class="card-description">Let's start learning!</p>
+          <div class="card-stars">⭐⭐⭐</div>
+        </a>
+
+        <a href="/number-dashboard" 
+           class="math-card card-blue" 
+           (mouseenter)="playSound()"
+           (click)="onCardClick('Number', $event)">
+          <div class="card-sparkle">✨</div>
+          <div class="card-icon wiggle">🔢</div>
+          <h2 class="card-title">Number</h2>
+          <p class="card-description">Count with me!</p>
+          <div class="card-stars">⭐⭐⭐</div>
+        </a>
+
+        <a href="/shape" 
+           class="math-card card-green" 
+           (mouseenter)="playSound()"
+           (click)="onCardClick('Shape', $event)">
+          <div class="card-sparkle">✨</div>
+          <div class="card-icon wiggle">🔷</div>
+          <h2 class="card-title">Shape</h2>
+          <p class="card-description">Fun with shapes!</p>
+          <div class="card-stars">⭐⭐⭐</div>
+        </a>
+
+        <a href="/number-add" 
+           class="math-card card-orange" 
+           (mouseenter)="playSound()"
+           (click)="onCardClick('Addition Subtraction', $event)">
+          <div class="card-sparkle">✨</div>
+          <div class="card-icon wiggle">➕</div>
+          <h2 class="card-title">Addition & Subtraction</h2>
+          <p class="card-description">Let's add and subtract!</p>
+          <div class="card-stars">⭐⭐⭐</div>
+        </a>
+
+        <a href="/trace-number" 
+           class="math-card card-pink" 
+           (mouseenter)="playSound()"
+           (click)="onCardClick('Tracing', $event)">
+          <div class="card-sparkle">✨</div>
+          <div class="card-icon wiggle">✏️</div>
+          <h2 class="card-title">Tracing</h2>
+          <p class="card-description">Draw and trace!</p>
+          <div class="card-stars">⭐⭐⭐</div>
+        </a>
+
+        <a href="/number-dashboard" 
+           class="math-card card-red" 
+           (mouseenter)="playSound()"
+           (click)="onCardClick('WorkSheet', $event)">
+          <div class="card-sparkle">✨</div>
+          <div class="card-icon wiggle">📝</div>
+          <h2 class="card-title">WorkSheet</h2>
+          <p class="card-description">Practice makes perfect!</p>
+          <div class="card-stars">⭐⭐⭐</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Celebration particles -->
+  <div class="particles" *ngIf="showParticles">
+    <div class="particle" *ngFor="let particle of particles" [style.left.px]="particle.x" [style.top.px]="particle.y">
+      {{particle.emoji}}
+    </div>
+  </div>
+</div>

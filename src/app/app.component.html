@@ -1,0 +1,17 @@
+<!-- Splash Screen -->
+<div class="splash-screen" *ngIf="showSplash">
+  <div class="splash-content">
+    <div class="splash-logo bounce-in">
+      <div class="logo-icon">🎓</div>
+      <h1 class="logo-text rainbow-text">Kids Learning App</h1>
+      <p class="logo-subtitle">Fun Learning for Ages 2-8!</p>
+    </div>
+    <div class="splash-spinner">
+      <div class="spinner-circle"></div>
+      <div class="spinner-emoji">⭐</div>
+    </div>
+    <div class="splash-message">Loading fun activities...</div>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

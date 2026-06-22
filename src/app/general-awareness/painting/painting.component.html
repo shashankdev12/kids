@@ -1,0 +1,128 @@
+<div class="painting-container">
+  <div class="stars">
+    <div class="star" *ngFor="let star of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]"></div>
+  </div>
+
+  <div class="header">
+    <button class="back-btn" (click)="goBack(); playSound()">
+      <img src="/assets/common/back.png" alt="Back"/>
+    </button>
+    <h1 class="title">🎨 Paint & Color</h1>
+    
+    <div class="category-selector">
+      <button class="category-btn" 
+              [class.active]="selectedCategory === 'all'"
+              (click)="changeCategory('all')">
+        All
+      </button>
+      <button class="category-btn" 
+              [class.active]="selectedCategory === 'family'"
+              (click)="changeCategory('family')">
+        👨‍👩‍👧‍👦 Family
+      </button>
+      <button class="category-btn" 
+              [class.active]="selectedCategory === 'fruits'"
+              (click)="changeCategory('fruits')">
+        🍎 Fruits
+      </button>
+    </div>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="main-content">
+      <div class="left-section">
+        <div class="canvas-container reference-container">
+          <div class="canvas-label">👀 Reference</div>
+          <canvas #referenceCanvas class="reference-canvas"></canvas>
+        </div>
+
+        <div class="controls-panel">
+          <div class="image-name">{{ paintImages[currentImageIndex]?.name }}</div>
+          
+          <div class="tools-section">
+            <div class="tools-label">Tools</div>
+            <div class="tools-grid">
+              <button *ngFor="let tool of tools"
+                      class="tool-btn"
+                      [class.selected]="selectedTool === tool.type"
+                      (click)="selectTool(tool.type)">
+                <span class="tool-icon">{{ tool.icon }}</span>
+                <span class="tool-name">{{ tool.name }}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="brush-controls" *ngIf="selectedTool !== 'fill'">
+            <div class="brush-label">
+              {{ selectedTool === 'eraser' ? 'Eraser' : selectedTool === 'spray' ? 'Spray' : 'Brush' }} Size
+            </div>
+            <input type="range" 
+                   min="5" 
+                   max="30" 
+                   [(ngModel)]="brushSize"
+                   class="brush-slider"/>
+            <span class="brush-size-display">{{ brushSize }}</span>
+          </div>
+
+          <button class="action-btn clear-btn" (click)="clearCanvas()">
+            🗑️ Clear
+          </button>
+        </div>
+      </div>
+
+      <div class="right-section">
+        <div class="canvas-container paint-container">
+          <div class="canvas-label">🎨 Paint Here</div>
+          <canvas #drawCanvas
+                  (mousedown)="startDrawing($event)"
+                  (mousemove)="draw($event)"
+                  (mouseup)="stopDrawing()"
+                  (mouseleave)="stopDrawing()"
+                  (touchstart)="startDrawing($event)"
+                  (touchmove)="draw($event)"
+                  (touchend)="stopDrawing()">
+          </canvas>
+        </div>
+
+        <div class="color-palette-bottom">
+          <div class="palette-label">Colors</div>
+          <div class="color-options">
+            <button *ngFor="let color of colors"
+                    class="color-btn"
+                    [style.background-color]="color"
+                    [class.selected]="selectedColor === color"
+                    [class.disabled]="selectedTool === 'eraser'"
+                    (click)="selectColor(color)">
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="navigation">
+      <button class="nav-btn prev-btn" 
+              (click)="previousImage()"
+              [disabled]="currentImageIndex === 0"
+              [class.disabled]="currentImageIndex === 0">
+        <img src="/assets/common/left-arrow.png" alt="Previous"/>
+        <span>Previous</span>
+      </button>
+
+      <div class="counter">
+        <span class="current">{{ currentImageIndex + 1 }}</span>
+        <span class="separator">/</span>
+        <span class="total">{{ paintImages.length }}</span>
+      </div>
+
+      <button class="nav-btn next-btn" 
+              (click)="nextImage()"
+              [disabled]="currentImageIndex === paintImages.length - 1"
+              [class.disabled]="currentImageIndex === paintImages.length - 1">
+        <span>Next</span>
+        <img src="/assets/common/right-arrow.png" alt="Next"/>
+      </button>
+    </div>
+  </div>
+
+  <audio #audioRef src="/assets/sounds/next.mp3"></audio>
+</div>

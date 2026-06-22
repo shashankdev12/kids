@@ -1,0 +1,122 @@
+<div id="main">
+  <div class="container-fluid">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <h1 class="hero-title bounce-in">
+        <span class="title-emoji">🎓</span>
+        Welcome to Learning Fun!
+        <span class="title-emoji">🌈</span>
+      </h1>
+      <p class="hero-subtitle fade-in">Choose your adventure and start exploring!</p>
+    </div>
+
+    <img src="/assets/common/background/sun.png" class="sun animated-sun" alt="Sun">
+    <img src="/assets/common/background/clouds.png" class="cloud cloud-1" alt="Clouds">
+    <img src="/assets/common/background/clouds.png" class="cloud cloud-2" alt="Clouds">
+    <img src="/assets/common/background/clouds.png" class="cloud cloud-3" alt="Clouds">
+    
+    <!-- Additional animated elements -->
+    <div class="stars">
+      <div class="star star-1">✨</div>
+      <div class="star star-2">⭐</div>
+      <div class="star star-3">✨</div>
+      <div class="star star-4">⭐</div>
+      <div class="star star-5">✨</div>
+      <div class="star star-6">⭐</div>
+      <div class="star star-7">✨</div>
+      <div class="star star-8">⭐</div>
+      <div class="star star-9">✨</div>
+      <div class="star star-10">⭐</div>
+      <div class="star star-11">✨</div>
+      <div class="star star-12">⭐</div>
+    </div>
+    
+    <div class="scroll-indicator" *ngIf="isMobile">
+      <span class="scroll-text">Swipe to explore</span>
+      <span class="scroll-arrow">→</span>
+    </div>
+    
+    <div class="dashboard-grid" #dashboardGrid>
+      <div *ngFor="let card of cardData; let i = index"
+           class="card-item color{{i+1}}" 
+           (click)="navigateTo(card.route, $event)" 
+           (mouseenter)="onCardHover(i)"
+           (mouseleave)="onCardLeave()"
+           (touchstart)="onTouchStart($event, i)"
+           (touchend)="onTouchEnd()"
+           (touchmove)="onTouchMove($event)"
+           [@cardAnimation]
+           [class.active]="activeCard === i"
+           [class.flipped]="isCardFlipped(i)"
+           [attr.tabindex]="0"
+           [attr.aria-label]="card.title + ' - ' + card.subtitle"
+           role="button">
+        
+        <!-- Card Front -->
+        <div class="card-face card-front" [class.hidden]="isCardFlipped(i)">
+          <div class="card-badge">{{i + 1}}</div>
+          <div class="card-content">
+            <div class="icon-wrapper">
+              <span class="emoji-icon">{{card.icon}}</span>
+            </div>
+            <span class="card-title">{{card.title}}</span>
+            <div class="card-subtitle">{{card.subtitle}}</div>
+            
+            <!-- Progress indicator -->
+            <div class="progress-bar" *ngIf="cardProgress[i]">
+              <div class="progress-fill" [style.width.%]="cardProgress[i]"></div>
+            </div>
+            
+            <!-- Interactive hint -->
+            <div class="card-hint">
+              <span class="hint-text">Tap to explore</span>
+              <span class="hint-icon">→</span>
+            </div>
+          </div>
+          
+          <!-- Decorative corner elements -->
+          <div class="corner-decoration top-left">✨</div>
+          <div class="corner-decoration top-right">⭐</div>
+          <div class="corner-decoration bottom-left">🌟</div>
+          <div class="corner-decoration bottom-right">💫</div>
+        </div>
+        
+        <!-- Card Back -->
+        <div class="card-face card-back" [class.visible]="isCardFlipped(i)">
+          <div class="card-content">
+            <div class="back-icon">ℹ️</div>
+            <p class="card-description">{{card.description}}</p>
+            <button class="flip-back-btn" (click)="toggleCardFlip(i, $event)">
+              ← Back
+            </button>
+          </div>
+        </div>
+        
+        <!-- Ripple effect -->
+        <div class="ripple" *ngIf="rippleEffect === i"></div>
+        
+        <!-- Particles -->
+        <div class="particle" 
+             *ngFor="let particle of particles"
+             [style.left.px]="particle.x"
+             [style.top.px]="particle.y"
+             [style.background]="particle.color"
+             [@particleAnimation]>
+        </div>
+        
+        <!-- Shine effect -->
+        <div class="shine-effect"></div>
+      </div>
+    </div>
+    
+    <div class="progress-dots" *ngIf="isMobile">
+      <span class="dot" *ngFor="let item of [0,1,2,3,4,5]; let i = index" 
+            [class.active]="currentSlide === i"></span>
+    </div>
+    
+    <!-- Fun footer message -->
+    <div class="footer-message">
+      <p class="footer-text">🎉 Let's make learning fun together! 🎉</p>
+    </div>
+  </div>
+</div>

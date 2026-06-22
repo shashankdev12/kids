@@ -1,0 +1,126 @@
+<div class="quiz-container">
+  <!-- Confetti Animation -->
+  <div class="confetti-container" *ngIf="showConfetti">
+    <div class="confetti" *ngFor="let i of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30]"></div>
+  </div>
+
+  <!-- Quiz Header -->
+  <div class="quiz-header">
+    <h1 class="quiz-title">🎯 Interactive Quiz</h1>
+    <div class="quiz-info">
+      <span class="question-counter">Question {{ currentQuestionIndex + 1 }} of {{ questions.length }}</span>
+      <span class="score-display">
+        <span class="score-icon">⭐</span>
+        Score: {{ score }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" [style.width.%]="progress"></div>
+  </div>
+
+  <!-- Quiz Content -->
+  <div class="quiz-content" *ngIf="!quizCompleted">
+    <!-- Question Card -->
+    <div class="question-card">
+      <h2 class="question-text">{{ currentQuestion.question }}</h2>
+      
+      <!-- Hint Button -->
+      <button class="hint-button" (click)="toggleHint()">
+        <span class="hint-icon">💡</span>
+        {{ showHint ? 'Hide Hint' : 'Show Hint' }}
+      </button>
+      
+      <!-- Hint Display -->
+      <div class="hint-box" *ngIf="showHint">
+        <p>{{ currentQuestion.hint }}</p>
+      </div>
+    </div>
+
+    <!-- Options -->
+    <div class="options-container">
+      <div 
+        *ngFor="let option of currentQuestion.options; let i = index"
+        class="option-card"
+        [class.selected]="currentQuestion.selectedAnswer === i"
+        [class.correct]="showResult && i === currentQuestion.correctAnswer"
+        [class.incorrect]="showResult && currentQuestion.selectedAnswer === i && i !== currentQuestion.correctAnswer"
+        [class.disabled]="showResult"
+        (click)="selectAnswer(i)"
+      >
+        <div class="option-label">{{ getOptionLabel(i) }}</div>
+        <div class="option-text">{{ option }}</div>
+        <div class="option-icon" *ngIf="showResult">
+          <span *ngIf="i === currentQuestion.correctAnswer">✓</span>
+          <span *ngIf="currentQuestion.selectedAnswer === i && i !== currentQuestion.correctAnswer">✗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button 
+        class="btn btn-next" 
+        *ngIf="showResult"
+        (click)="nextQuestion()"
+      >
+        {{ currentQuestionIndex < questions.length - 1 ? 'Next Question →' : 'View Results 🎉' }}
+      </button>
+    </div>
+
+    <!-- Result Feedback -->
+    <div class="result-feedback" *ngIf="showResult">
+      <div class="feedback-card" 
+           [class.correct-feedback]="isAnswerCorrect"
+           [class.incorrect-feedback]="!isAnswerCorrect">
+        <div class="feedback-animation">
+          <div class="feedback-icon" *ngIf="isAnswerCorrect">
+            <span class="success-icon">🎉</span>
+          </div>
+          <div class="feedback-icon" *ngIf="!isAnswerCorrect">
+            <span class="error-icon">😔</span>
+          </div>
+        </div>
+        <h3 *ngIf="isAnswerCorrect" class="feedback-title">
+          Awesome! Correct Answer!
+        </h3>
+        <h3 *ngIf="!isAnswerCorrect" class="feedback-title">
+          Oops! Not Quite Right
+        </h3>
+        <p *ngIf="!isAnswerCorrect" class="feedback-text">
+          The correct answer is: <strong>{{ currentQuestion.options[currentQuestion.correctAnswer] }}</strong>
+        </p>
+        <p *ngIf="isAnswerCorrect" class="feedback-text">
+          You're doing great! Keep it up! 🌟
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Completed -->
+  <div class="quiz-completed" *ngIf="quizCompleted">
+    <div class="completion-card">
+      <div class="trophy-animation">
+        <span class="trophy">🏆</span>
+      </div>
+      <h2 class="completion-title">Quiz Completed!</h2>
+      <div class="final-score">
+        <div class="score-circle">
+          <span class="score-number">{{ score }}</span>
+          <span class="score-total">/ {{ questions.length }}</span>
+        </div>
+        <p class="score-percentage">{{ getScorePercentage() }}%</p>
+      </div>
+      <p class="score-message">{{ getScoreMessage() }}</p>
+      
+      <div class="completion-actions">
+        <button class="btn btn-restart" (click)="restartQuiz()">
+          <span class="btn-icon">🔄</span>
+          Restart Quiz
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

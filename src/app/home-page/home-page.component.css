@@ -1,0 +1,278 @@
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-section {
+  text-align: center;
+  padding: 40px 20px;
+  margin-bottom: 30px;
+}
+
+.welcome-title {
+  font-size: 48px;
+  font-family: Cartoon_Regular, Arial, sans-serif;
+  text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+.welcome-subtitle {
+  font-size: 24px;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.category-card {
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  border-radius: 30px;
+  padding: 40px 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border: 5px solid transparent;
+  text-decoration: none;
+  display: block;
+  min-height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.category-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.category-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.category-card:hover::before {
+  opacity: 1;
+}
+
+.category-card:active {
+  transform: translateY(-10px) scale(1.02);
+}
+
+.card-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  display: inline-block;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+}
+
+.card-title {
+  font-size: 28px;
+  font-weight: 900;
+  margin: 15px 0;
+  font-family: Cartoon_Regular, Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card-desc {
+  font-size: 18px;
+  color: #666;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+.card-stars {
+  font-size: 24px;
+  margin-top: 15px;
+}
+
+/* Individual card colors */
+.card-english {
+  border-color: #e74c3c;
+}
+
+.card-english .card-title {
+  color: #e74c3c;
+}
+
+.card-maths {
+  border-color: #3498db;
+}
+
+.card-maths .card-title {
+  color: #3498db;
+}
+
+.card-awareness {
+  border-color: #e91e63;
+}
+
+.card-awareness .card-title {
+  color: #e91e63;
+}
+
+.card-science {
+  border-color: #f39c12;
+}
+
+.card-science .card-title {
+  color: #f39c12;
+}
+
+.card-stories {
+  border-color: #27ae60;
+}
+
+.card-stories .card-title {
+  color: #27ae60;
+}
+
+.card-coloring {
+  border-color: #e67e22;
+}
+
+.card-coloring .card-title {
+  color: #e67e22;
+}
+
+/* Floating decorative elements */
+.floating-elements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.float-element {
+  position: absolute;
+  font-size: 40px;
+  opacity: 0.6;
+}
+
+.balloon {
+  top: 10%;
+  left: 10%;
+  animation: float 4s ease-in-out infinite;
+}
+
+.star {
+  top: 20%;
+  right: 15%;
+  animation: float 5s ease-in-out infinite, spin 10s linear infinite;
+  animation-delay: 1s;
+}
+
+.heart {
+  bottom: 20%;
+  left: 20%;
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.rainbow {
+  bottom: 15%;
+  right: 10%;
+  animation: float 5.5s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .welcome-title {
+    font-size: 36px;
+  }
+
+  .welcome-subtitle {
+    font-size: 20px;
+  }
+
+  .categories-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 10px;
+  }
+
+  .category-card {
+    padding: 35px 25px;
+    min-height: 220px;
+  }
+
+  .card-icon {
+    font-size: 70px;
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+
+  .card-desc {
+    font-size: 16px;
+  }
+
+  .float-element {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-title {
+    font-size: 28px;
+  }
+
+  .welcome-subtitle {
+    font-size: 18px;
+  }
+
+  .category-card {
+    padding: 30px 20px;
+    min-height: 200px;
+  }
+
+  .card-icon {
+    font-size: 60px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .category-card:hover {
+    transform: none;
+  }
+  
+  .category-card:active {
+    transform: scale(0.95);
+  }
+}

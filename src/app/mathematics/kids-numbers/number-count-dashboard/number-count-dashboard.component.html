@@ -1,0 +1,40 @@
+<div id="main">
+  <div class="container-fluid">
+    
+    <!-- Fun Header -->
+    <div class="header-section">
+      <h1 class="fun-title">
+        <span class="bounce">L</span><span class="bounce">e</span><span class="bounce">t</span><span class="bounce">'</span><span class="bounce">s</span>
+        <span style="margin: 0 20px;"></span>
+        <span class="bounce">L</span><span class="bounce">e</span><span class="bounce">a</span><span class="bounce">r</span><span class="bounce">n</span>
+        <span class="bounce">!</span>
+      </h1>
+    </div>
+
+    <!-- Interactive Cards -->
+    <div class="cards-container">
+      <div *ngFor="let card of cards" 
+           class="fun-card" 
+           [class.card-success]="card.color === 'success'"
+           [class.card-warning]="card.color === 'warning'"
+           (click)="onCardClick(card)"
+           [routerLink]="card.route">
+        
+        <div class="card-icon">{{ card.icon }}</div>
+        <div class="card-title">{{ card.title }}</div>
+        <div class="card-description">{{ card.description }}</div>
+        
+        <!-- Fun decorative elements -->
+        <div class="sparkle sparkle-1">✨</div>
+        <div class="sparkle sparkle-2">⭐</div>
+        <div class="sparkle sparkle-3">🌟</div>
+      </div>
+    </div>
+
+    <!-- Floating decorations -->
+    <div class="floating-decoration balloon">🎈</div>
+    <div class="floating-decoration star">⭐</div>
+    <div class="floating-decoration cloud">☁️</div>
+    
+  </div>
+</div>

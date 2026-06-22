@@ -1,0 +1,25 @@
+<div  id="main">
+    <div class="row">
+      <div class="bottom-left"  >    
+        <img src="/assets/common/background/sun.png" width="11%" class="sun">
+        <!-- <div id="pot"> -->
+        <img src="/assets/common/background/clouds.png" width="11%" class="cloud">
+        
+        <img [src]="rightVPic" width="20%" class="rightPic">
+        <img [src]="currentImage" width="20%" class="middle">
+        <img [src]="leftVPic" width="20%" class="leftPic">
+      </div>
+      <div class="top-left">
+        <img src="/assets/common/back.png" (click)="ref.play()" width="6%"/>
+      </div>
+      <audio #ref src="/assets/sounds/next.mp3"></audio>
+  
+      <div class="previous" (click)="previous(currentNumber)" *ngIf="currentNumber>0">
+        <img src="/assets/common/left-arrow.png" (click)="ref.play()" width="6%"/>
+      </div>
+  
+      <div class="next" (click)="next(currentNumber)" *ngIf="currentNumber<100">
+        <img src="/assets/common/right-arrow.png" (click)="ref.play()" width="50%"/>
+      </div>
+    </div>
+  </div>

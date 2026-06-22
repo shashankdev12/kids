@@ -1,0 +1,58 @@
+<div id="main" (swipeleft)="next(currentNumber)" (swiperight)="previous(currentNumber)">
+  <div class="container">
+    <!-- Header with back button -->
+    <div class="header">
+      <a href="/number-dashboard" class="back-btn" (click)="playAudio()">
+        <img src="/assets/common/back.png" alt="Back"/>
+      </a>
+      <div class="progress-indicator">
+        <span class="current">{{currentNumber + 1}}</span>
+        <span class="separator">/</span>
+        <span class="total">{{imagearr.length}}</span>
+      </div>
+    </div>
+
+    <!-- Main content area with fruit image -->
+    <div class="content-area">
+      <div class="image-container" [@slideAnimation]="animationState">
+        <img [src]="currentImage" 
+             [alt]="getFruitName(currentNumber)"
+             class="fruit-image"
+             (click)="onImageClick()"/>
+      </div>
+      
+      <!-- Fruit name display -->
+      <div class="fruit-name" [@fadeIn]="animationState">
+        {{getFruitName(currentNumber)}}
+      </div>
+
+      <!-- Progress dots -->
+      <div class="dots-container">
+        <span *ngFor="let img of imagearr; let i = index" 
+              class="dot" 
+              [class.active]="i === currentNumber"
+              (click)="goToSlide(i)">
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation controls -->
+    <div class="navigation">
+      <button class="nav-btn prev-btn" 
+              (click)="previous(currentNumber)" 
+              [disabled]="currentNumber === 0"
+              [class.disabled]="currentNumber === 0">
+        <span class="nav-label">Previous</span>
+        <img src="/assets/common/left-arrow.png" alt="Previous"/>
+      </button>
+
+      <button class="nav-btn next-btn" 
+              (click)="next(currentNumber)" 
+              [disabled]="currentNumber >= imagearr.length - 1"
+              [class.disabled]="currentNumber >= imagearr.length - 1">y
+        <span class="nav-label">Next</span>
+        <img src="/assets/common/right-arrow.png" alt="Next"/>
+      </button>
+    </div>
+  </div>
+</div>

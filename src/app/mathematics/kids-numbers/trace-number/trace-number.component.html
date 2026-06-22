@@ -1,0 +1,22 @@
+<div id="main">
+    <div>
+        <div id="sketch-holder" ></div>
+    </div>
+      <div class="top-left">
+        <a href="/mathematics">
+          <img src="/assets/common/back.png" (click)="ref.play()" width="6%"/>
+        </a>
+      </div>
+
+
+     
+      <audio #ref src="/assets/sounds/next.mp3"></audio>
+  
+      <div class="previous" (click)="previous(currentNumber)" *ngIf="currentNumber>0">
+        <img src="/assets/common/left-arrow.png" (click)="ref.play()" width="6%"/>
+      </div>
+  
+      <div class="next" (click)="next(currentNumber)" *ngIf="currentNumber<100">
+        <img src="/assets/common/right-arrow.png" (click)="ref.play()" width="50%"/>
+      </div>
+</div>

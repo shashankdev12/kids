@@ -1,0 +1,58 @@
+<div class="family-container">
+  <div class="stars">
+    <div class="star" *ngFor="let star of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]"></div>
+  </div>
+  <div class="header">
+    <button class="back-btn" (click)="goBack(); playSound()">
+      <img src="/assets/common/back.png" alt="Back"/>
+    </button>
+    <h1 class="title">👨‍👩‍👧‍👦 My Family</h1>
+  </div>
+
+  <div class="content-wrapper">
+    <div class="image-container" [@slideAnimation]="animationState">
+      <img [src]="currentImage" 
+           [alt]="familyMembers[currentNumber]?.name"
+           class="family-image"
+           (click)="playSound()"/>
+      <div class="image-label">
+        <h2>{{ familyMembers[currentNumber]?.name }}</h2>
+        <p>{{ familyMembers[currentNumber]?.description }}</p>
+      </div>
+    </div>
+
+    <div class="progress-indicator">
+      <span class="progress-dot" 
+            *ngFor="let member of familyMembers; let i = index"
+            [class.active]="i === currentNumber"
+            (click)="goToSlide(i); playSound()">
+      </span>
+    </div>
+
+    <div class="navigation">
+      <button class="nav-btn prev-btn" 
+              (click)="previous(); playSound()"
+              [disabled]="currentNumber === 0"
+              [class.disabled]="currentNumber === 0">
+        <img src="/assets/common/left-arrow.png" alt="Previous"/>
+        <span>Previous</span>
+      </button>
+
+      <div class="counter">
+        <span class="current">{{ currentNumber + 1 }}</span>
+        <span class="separator">/</span>
+        <span class="total">{{ familyMembers.length }}</span>
+      </div>
+
+      <button class="nav-btn next-btn" 
+              (click)="next(); playSound()"
+              [disabled]="currentNumber === familyMembers.length - 1"
+              [class.disabled]="currentNumber === familyMembers.length - 1">
+        <span>Next</span>
+        <img src="/assets/common/right-arrow.png" alt="Next"/>
+      </button>
+    </div>
+  </div>
+
+  <audio #audioRef src="/assets/sounds/next.mp3"></audio>
+</div>

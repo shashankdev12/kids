@@ -1,0 +1,88 @@
+<div id="main">
+  <div class="container-fluid">
+    <img src="/assets/common/background/sun.png" class="sun animated-sun" alt="Sun">
+    <img src="/assets/common/background/clouds.png" class="cloud cloud-1" alt="Clouds">
+    <img src="/assets/common/background/clouds.png" class="cloud cloud-2" alt="Clouds">
+    <img src="/assets/common/background/clouds.png" class="cloud cloud-3" alt="Clouds">
+    
+    <!-- Animated stars -->
+    <div class="stars">
+      <div class="star star-1">✨</div>
+      <div class="star star-2">⭐</div>
+      <div class="star star-3">✨</div>
+      <div class="star star-4">⭐</div>
+      <div class="star star-5">✨</div>
+      <div class="star star-6">⭐</div>
+      <div class="star star-7">✨</div>
+      <div class="star star-8">⭐</div>
+    </div>
+    
+    <div class="scroll-indicator" *ngIf="isMobile">
+      <span class="scroll-text">Swipe to explore</span>
+      <span class="scroll-arrow">→</span>
+    </div>
+    
+    <div class="awareness-grid" #awarenessGrid>
+      <div class="card-item color1" 
+           (click)="navigateTo('fruits')" 
+           (mouseenter)="onCardHover(0)"
+           (mouseleave)="onCardLeave()"
+           [@cardAnimation]
+           [class.active]="activeCard === 0">
+        <div class="card-content">
+          <div class="icon-wrapper">🍎</div>
+          <span class="card-title">FRUITS</span>
+          <div class="card-subtitle">Learn About Fruits</div>
+        </div>
+        <div class="ripple" *ngIf="rippleEffect === 0"></div>
+      </div>
+      
+      <div class="card-item color2" 
+           (click)="navigateTo('family')" 
+           (mouseenter)="onCardHover(1)"
+           (mouseleave)="onCardLeave()"
+           [@cardAnimation]
+           [class.active]="activeCard === 1">
+        <div class="card-content">
+          <div class="icon-wrapper">👨‍👩‍👧‍👦</div>
+          <span class="card-title">FAMILY</span>
+          <div class="card-subtitle">Know Your Family</div>
+        </div>
+        <div class="ripple" *ngIf="rippleEffect === 1"></div>
+      </div>
+      
+      <div class="card-item color3" 
+           (click)="navigateTo('color')" 
+           (mouseenter)="onCardHover(2)"
+           (mouseleave)="onCardLeave()"
+           [@cardAnimation]
+           [class.active]="activeCard === 2">
+        <div class="card-content">
+          <div class="icon-wrapper">🎨</div>
+          <span class="card-title">COLORS</span>
+          <div class="card-subtitle">Explore Colors</div>
+        </div>
+        <div class="ripple" *ngIf="rippleEffect === 2"></div>
+      </div>
+      
+      <div class="card-item color4" 
+           (click)="navigateTo('painting')" 
+           (mouseenter)="onCardHover(3)"
+           (mouseleave)="onCardLeave()"
+           [@cardAnimation]
+           [class.active]="activeCard === 3">
+        <div class="card-content">
+          <div class="icon-wrapper">🖌️</div>
+          <span class="card-title">PAINTING</span>
+          <div class="card-subtitle">Paint & Color Fun</div>
+        </div>
+        <div class="ripple" *ngIf="rippleEffect === 3"></div>
+      </div>
+    </div>
+    
+    <div class="progress-dots" *ngIf="isMobile">
+      <span class="dot" *ngFor="let item of [0,1,2,3]; let i = index" 
+            [class.active]="currentSlide === i"></span>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div id="main">
+    <div class="row">
+      <div class="bottom-left" *ngIf="currentNumber<10" >    
+        <img [src]="currentImage" width="20%" class="middle">
+      </div>
+      <div class="bottom-left" *ngIf="currentNumber>9" >    
+        <img [src]="currentImage" width="20%" class="first">
+        <img [src]="secondImage" width="20%" class="second">
+      </div>
+  
+      <div class="top-left">
+  
+        <button>Back</button>
+      </div>
+      <audio #ref src="/assets/sounds/next.mp3"></audio>
+  
+      <div class="previous" (click)="previous(currentNumber)" *ngIf="currentNumber>0">
+  
+        <button (click)="ref.play()">Previous</button>
+      </div>
+  
+      <div class="next" (click)="next(currentNumber)" *ngIf="currentNumber<100">
+  
+        <button (click)="ref.play()">Next </button>
+      </div>
+    </div>
+  </div>
