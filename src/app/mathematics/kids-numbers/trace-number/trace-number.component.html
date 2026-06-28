@@ -1,22 +1,92 @@
 <div id="main">
-    <div>
-        <div id="sketch-holder" ></div>
+
+  <!-- Portrait "rotate" overlay -->
+  <div class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱 ➡ 🔄</div>
+      <div class="rotate-text">Please rotate your device to landscape for the best drawing experience!</div>
     </div>
-      <div class="top-left">
-        <a href="/mathematics">
-          <img src="/assets/common/back.png" (click)="ref.play()" width="6%"/>
-        </a>
+  </div>
+
+  <!-- Landscape layout (shown in landscape only) -->
+  <div class="landscape-layout">
+
+    <!-- ── Left panel: subject + canvas ── -->
+    <div class="left-panel">
+
+      <!-- Top bar inside left panel -->
+      <div class="top-bar">
+        <button class="back-btn" (click)="goBack()" aria-label="Go back">‹ Back</button>
+        <div class="page-title">✏️ Draw &amp; Trace</div>
+        <div class="subject-row">
+          <button
+            *ngFor="let sub of subjects; let i=index"
+            class="subject-btn"
+            [class.active-subject]="i === activeSubject"
+            (click)="selectSubject(i)"
+            [attr.aria-label]="'Trace ' + sub.name"
+          >{{ sub.label }} {{ sub.name }}</button>
+        </div>
       </div>
 
+      <!-- Canvas -->
+      <div class="canvas-wrap">
+        <div id="sketch-holder"></div>
+        <button class="clear-btn" (click)="clearCanvas()" aria-label="Clear">🗑</button>
+      </div>
 
-     
-      <audio #ref src="/assets/sounds/next.mp3"></audio>
-  
-      <div class="previous" (click)="previous(currentNumber)" *ngIf="currentNumber>0">
-        <img src="/assets/common/left-arrow.png" (click)="ref.play()" width="6%"/>
+    </div>
+
+    <!-- ── Right panel: toolbar ── -->
+    <div class="toolbar">
+
+      <!-- Brush type -->
+      <div class="tool-section">
+        <div class="tool-label">Brush</div>
+        <div class="tool-row">
+          <button *ngFor="let bt of brushTypes; let i=index"
+            class="type-btn" [class.active-type]="i === activeBrushType"
+            (click)="selectBrushType(i)" [title]="bt.tip">{{ bt.label }}</button>
+        </div>
       </div>
-  
-      <div class="next" (click)="next(currentNumber)" *ngIf="currentNumber<100">
-        <img src="/assets/common/right-arrow.png" (click)="ref.play()" width="50%"/>
+
+      <!-- Color -->
+      <div class="tool-section">
+        <div class="tool-label">Color</div>
+        <div class="color-grid">
+          <button *ngFor="let b of brushPalette; let i=index"
+            class="swatch" [class.active-swatch]="i === activeBrush"
+            [style.background]="b.hex"
+            (click)="selectBrush(i)"></button>
+        </div>
+        <div class="active-color-bar" [style.background]="brushPalette[activeBrush].hex">
+          {{ brushPalette[activeBrush].label }}
+        </div>
       </div>
+
+      <!-- Size -->
+      <div class="tool-section">
+        <div class="tool-label">Size</div>
+        <div class="tool-row">
+          <button *ngFor="let sz of brushSizes; let i=index"
+            class="size-btn" [class.active-size]="i === activeBrushSize"
+            (click)="selectSize(i)">
+            <span class="size-dot"
+              [style.width.px]="sz * 0.7" [style.height.px]="sz * 0.7"
+              [style.background]="brushPalette[activeBrush].hex"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Opacity -->
+      <div class="tool-section">
+        <div class="tool-label">{{ brushOpacity }}%</div>
+        <input type="range" min="10" max="100" step="5"
+          [(ngModel)]="brushOpacity" class="opacity-slider" />
+      </div>
+
+    </div>
+
+  </div><!-- /landscape-layout -->
+
 </div>

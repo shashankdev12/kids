@@ -1,80 +1,108 @@
-<div id="main" [class.celebration]="showCelebration">
-  <div class="row">
-    <!-- Animated Number Display -->
-    <div class="number-display animate-bounce">
-      <div class="number-badge">{{currentNumber}}</div>
-    </div>
+<div id="main">
 
-    <!-- Main Content Area -->
-    <div class="bottom-left" *ngIf="currentNumber<10">
-      <img [src]="currentImage" width="20%" class="middle number-image animate-scale" 
-           (click)="playNumberSound()"
-           (mouseenter)="onImageHover($event)"
-           (mouseleave)="onImageLeave($event)">
-    </div>
+  <!-- Bubbles -->
+  <div class="bg-bubbles">
+    <span *ngFor="let b of bgBubbles" class="bubble"
+      [style.left]="b.left" [style.width]="b.size" [style.height]="b.size"
+      [style.background]="b.color" [style.animation-duration]="b.duration"
+      [style.animation-delay]="b.delay"></span>
+  </div>
 
-    <div class="bottom-left" *ngIf="currentNumber>9">
-      <img [src]="currentImage" width="60%" class="first number-image animate-scale" 
-           (click)="playNumberSound()"
-           (mouseenter)="onImageHover($event)"
-           (mouseleave)="onImageLeave($event)">
-      <img [src]="secondImage" width="60%" class="second number-image animate-scale" 
-           (click)="playNumberSound()"
-           (mouseenter)="onImageHover($event)"
-           (mouseleave)="onImageLeave($event)">
-    </div>
+  <!-- Floaters -->
+  <div class="floater f1">🔢</div>
+  <div class="floater f2">✏️</div>
+  <div class="floater f3">⭐</div>
+  <div class="floater f4">🎵</div>
 
-    <!-- Letter Spelling Display -->
-    <div class="all-words">
-      <img *ngFor="let item of wordAlpha; let i = index"
-           [src]="item.link" 
-           class="spelling letter-bounce animate-pop" 
-           [style.animation-delay.ms]="i * 100"
-           (click)="playLetterSound(i)"
-           (mouseenter)="onLetterHover($event)"
-           (mouseleave)="onLetterLeave($event)">
-    </div>
+  <!-- Confetti -->
+  <div class="confetti-wrap" *ngIf="showCelebration">
+    <div *ngFor="let p of confettiPieces" class="conf"
+      [style.left]="p.left" [style.background]="p.color"
+      [style.animation-duration]="p.duration" [style.animation-delay]="p.delay"
+      [style.width]="p.size" [style.height]="p.size"
+      [style.border-radius]="p.round"></div>
+  </div>
 
-    <!-- Word Display -->
-    <div class="word-display animate-fade">
-      <span class="word-text">{{word}}</span>
-    </div>
+  <!-- Celebration banner -->
+  <div class="celebrate-banner" *ngIf="showCelebration" [@bannerAnim]>
+    🎉 Amazing! Keep going!
+  </div>
 
-    <!-- Interactive Buttons -->
-    <div class="top-left">
-      <a href="/number-dashboard" class="btn-back" (click)="playAudio()">
-        <img src="/assets/common/back.png"/>
-      </a>
-    </div>
-
-    <button class="btn-spell animate-pulse" (click)="spelling()">
-      <span>🔊 Say It!</span>
-    </button>
-
-    <!-- Navigation Buttons -->
-    <button class="previous btn-nav btn-nav-left" 
-            (click)="previous(currentNumber); playAudio()" 
-            *ngIf="currentNumber>0">
-      <img src="/assets/common/left-arrow.png" width="100%"/>
-    </button>
-
-    <button class="next btn-nav btn-nav-right" 
-            (click)="next(currentNumber); playAudio()" 
-            *ngIf="currentNumber<100">
-      <img src="/assets/common/right-arrow.png" width="100%"/>
-    </button>
-
-    <!-- Progress Bar -->
-    <div class="progress-container">
-      <div class="progress-bar" [style.width.%]="currentNumber"></div>
-      <div class="progress-text">{{currentNumber}} / 100</div>
-    </div>
-
-    <!-- Celebration Stars -->
-    <div class="stars" *ngIf="showCelebration">
-      <div class="star animate-star" *ngFor="let star of [1,2,3,4,5,6,7,8]" 
-           [style.left.%]="star * 12"
-           [style.animation-delay.ms]="star * 100">⭐</div>
+  <!-- Portrait rotate prompt -->
+  <div class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱➡🔄</div>
+      <div class="rotate-text">Rotate to landscape for the best experience!</div>
     </div>
   </div>
+
+  <!-- ── Landscape layout ── -->
+  <div class="landscape-wrap">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <button class="back-btn" (click)="goBack()" aria-label="Go back">‹ Back</button>
+      <div class="page-title">🔢 Number Spelling</div>
+      <div class="counter-pill">{{ currentNumber }} / 100</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+
+    <!-- Main content -->
+    <div class="main-row">
+
+      <!-- Prev button -->
+      <button class="nav-btn nav-prev" (click)="navigate(-1)"
+        [disabled]="currentNumber === 0" aria-label="Previous">‹</button>
+
+      <!-- Centre card -->
+      <div class="centre-card">
+
+        <!-- Number image(s) -->
+        <div class="num-img-row" (click)="onNumberClick()"
+          role="button" [attr.aria-label]="'Tap to hear ' + word">
+          <img [@numAnim]="animTrigger"
+            [src]="currentImage" [alt]="currentNumber.toString()" class="num-img">
+          <img *ngIf="secondImage" [@numAnim]="animTrigger"
+            [src]="secondImage" [alt]="currentNumber.toString()" class="num-img">
+          <span class="tap-hint">👆 Tap!</span>
+        </div>
+
+        <!-- Word display -->
+        <div class="word-banner">
+          <span class="word-text">{{ word }}</span>
+        </div>
+
+        <!-- Letter tiles -->
+        <div class="letters-row">
+          <button *ngFor="let item of wordAlpha; let i = index"
+            class="letter-tile"
+            [style.--lc]="tileColor(i)"
+            [style.animation-delay.ms]="i * 80"
+            [@letterAnim]
+            (click)="onLetterClick(i)"
+            [attr.aria-label]="'Letter ' + item.letter">
+            <img [src]="item.link" [alt]="item.letter" class="letter-img">
+            <span class="letter-label">{{ item.letter }}</span>
+          </button>
+        </div>
+
+        <!-- Say it button -->
+        <button class="say-btn" (click)="onSayIt()" aria-label="Spell it out">
+          🔊 Spell It!
+        </button>
+
+      </div>
+
+      <!-- Next button -->
+      <button class="nav-btn nav-next" (click)="navigate(1)"
+        [disabled]="currentNumber >= 100" aria-label="Next">›</button>
+
+    </div>
+
+  </div>
+
 </div>

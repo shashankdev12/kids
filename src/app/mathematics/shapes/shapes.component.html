@@ -1,46 +1,99 @@
 <div id="main">
-  <!-- Celebration overlay -->
-  <div class="celebration-overlay" *ngIf="showCelebration">
-    <div class="star star1">⭐</div>
-    <div class="star star2">🌟</div>
-    <div class="star star3">✨</div>
-    <div class="star star4">⭐</div>
-    <div class="star star5">🌟</div>
-    <div class="star star6">✨</div>
-    <div class="celebration-text">Great Job! 🎉</div>
+
+  <!-- Bubbles -->
+  <div class="bg-bubbles">
+    <span *ngFor="let b of bgBubbles" class="bubble"
+      [style.left]="b.left" [style.width]="b.size" [style.height]="b.size"
+      [style.background]="b.color" [style.animation-duration]="b.duration"
+      [style.animation-delay]="b.delay"></span>
   </div>
 
-  <div class="row">
-    <!-- Shape display area with animation -->
-    <div class="bottom-left" [class.animate-bounce]="animateShape">    
-      <div class="shape-container">
-        <img [src]="currentImage" class="middle shape-image" [alt]="currentName" (click)="onShapeClick()">
-      </div>
-      <!-- Shape name label -->
-      <div class="shape-name">
-        {{currentName}}
-      </div>
-    </div>
-    
-    <!-- Back button with hover effect -->
-    <div class="top-left">
-      <a href="/mathematics" class="btn-back">
-        <img src="/assets/common/back.png" (click)="playAudio()" width="6%" class="btn-icon"/>
-      </a>
-    </div>
-    
-    <!-- Previous button with animation -->
-    <div class="previous btn-nav" (click)="previous(); playAudio()" *ngIf="currentNumber > 0">
-      <div class="btn-circle btn-circle-left">
-        <img src="/assets/common/left-arrow.png" width="14%" class="arrow-icon"/>
-      </div>
-    </div>
+  <!-- Floating mascots -->
+  <div class="floater f1">🔷</div>
+  <div class="floater f2">🔺</div>
+  <div class="floater f3">⭐</div>
+  <div class="floater f4">🟢</div>
 
-    <!-- Next button with animation -->
-    <div class="next btn-nav" (click)="next(); playAudio()" *ngIf="currentNumber < imagearr.length - 1">
-      <div class="btn-circle btn-circle-right">
-        <img src="/assets/common/right-arrow.png" width="50%" class="arrow-icon"/>
-      </div>
+  <!-- Confetti -->
+  <div class="confetti-wrap" *ngIf="showCelebration">
+    <div *ngFor="let p of confettiPieces" class="conf"
+      [style.left]="p.left" [style.background]="p.color"
+      [style.animation-duration]="p.duration" [style.animation-delay]="p.delay"
+      [style.width]="p.size" [style.height]="p.size"
+      [style.border-radius]="p.round"></div>
+  </div>
+
+  <!-- Celebration banner -->
+  <div class="celebrate-banner" *ngIf="showCelebration" [@bannerAnim]>
+    🎉 You learned all the shapes!
+  </div>
+
+  <!-- Portrait rotate prompt -->
+  <div class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱➡🔄</div>
+      <div class="rotate-text">Rotate your device to landscape for the best experience!</div>
     </div>
   </div>
+
+  <!-- ── Landscape layout ── -->
+  <div class="landscape-wrap">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <button class="back-btn" (click)="goBack()" aria-label="Go back">‹ Back</button>
+      <div class="page-title">✨ Shapes</div>
+      <!-- Progress dots inline -->
+      <div class="dot-row">
+        <span *ngFor="let s of shapes; let i = index"
+          class="dot"
+          [class.dot-active]="i === current"
+          [class.dot-done]="i < current"
+          [style.background]="i <= current ? shapes[i].color : ''"
+          (click)="jumpTo(i)">
+        </span>
+      </div>
+      <div class="counter-pill">{{ current + 1 }} / {{ total }}</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-track">
+      <div class="progress-fill"
+        [style.width.%]="progress"
+        [style.background]="shape.color"></div>
+    </div>
+
+    <!-- Main row: prev | card | next -->
+    <div class="main-row">
+
+      <!-- Prev -->
+      <button class="nav-btn nav-prev" (click)="navigate(-1)"
+        [disabled]="current === 0" aria-label="Previous">‹</button>
+
+      <!-- Shape card -->
+      <div class="shape-card" [style.--accent]="shape.color">
+
+        <div class="shape-img-wrap" (click)="onShapeClick()"
+          role="button" [attr.aria-label]="'Tap to hear ' + shape.name">
+          <img [@shapeAnim]="animTrigger"
+            [src]="shape.image" [alt]="shape.name" class="shape-img">
+          <span class="tap-hint">👆 Tap me!</span>
+        </div>
+
+        <div class="shape-name-badge" [style.background]="shape.color">
+          <span class="shape-emoji">{{ shape.emoji }}</span>
+          <span class="shape-name-text">{{ shape.name }}</span>
+          <span class="shape-emoji">{{ shape.emoji }}</span>
+        </div>
+
+      </div>
+
+      <!-- Next -->
+      <button class="nav-btn nav-next" (click)="navigate(1)"
+        [disabled]="current === total - 1" aria-label="Next">›</button>
+
+    </div>
+
+  </div><!-- /landscape-wrap -->
+
 </div>

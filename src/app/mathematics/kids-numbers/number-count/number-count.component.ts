@@ -1,278 +1,149 @@
-import { Component } from '@angular/core';
-import { Observable } from 'rxjs';
-import {count} from '../../../service/countSound'
+import { Component, OnInit } from '@angular/core';
+import { Location } from '@angular/common';
+import { count } from '../../../service/countSound';
+import {
+  trigger, transition, animate, keyframes, style
+} from '@angular/animations';
 
 @Component({
   selector: 'app-number-count',
   templateUrl: './number-count.component.html',
-  styleUrls: ['./number-count.component.css']
+  styleUrls: ['./number-count.component.css'],
+  animations: [
+    trigger('numAnim', [
+      transition('* => *', [
+        animate('440ms cubic-bezier(.34,1.56,.64,1)', keyframes([
+          style({ transform: 'scale(0.4) rotate(-12deg)', opacity: 0, offset: 0 }),
+          style({ transform: 'scale(1.12) rotate(4deg)',  opacity: 1, offset: 0.7 }),
+          style({ transform: 'scale(1) rotate(0)',        opacity: 1, offset: 1 }),
+        ]))
+      ])
+    ]),
+    trigger('dotAnim', [
+      transition(':enter', [
+        animate('320ms cubic-bezier(.34,1.56,.64,1)', keyframes([
+          style({ transform: 'scale(0)', opacity: 0, offset: 0 }),
+          style({ transform: 'scale(1.3)', opacity: 1, offset: 0.6 }),
+          style({ transform: 'scale(1)',   opacity: 1, offset: 1 }),
+        ]))
+      ])
+    ]),
+    trigger('bannerAnim', [
+      transition(':enter', [
+        animate('350ms cubic-bezier(.34,1.56,.64,1)', keyframes([
+          style({ transform: 'scale(0) rotate(-8deg)', opacity: 0, offset: 0 }),
+          style({ transform: 'scale(1.1)',              opacity: 1, offset: 0.7 }),
+          style({ transform: 'scale(1) rotate(0)',      opacity: 1, offset: 1 }),
+        ]))
+      ]),
+      transition(':leave', [animate('180ms ease-in', style({ opacity: 0, transform: 'scale(0.8)' }))])
+    ])
+  ]
 })
-export class NumberCountComponent {
-  public imagearr:any=[];
-  public currentNumber =0;
-  public currentImage ="";
-  public secondImage ="";
-  public showCelebration = false;
-  public animateNumber = false;
-  speech: any;
-  speechData: any;
-  html = '';
-  result = '';
+export class NumberCountComponent implements OnInit {
 
-  constructor()
-  {
-  }
-  ngOnInit()
-  {
-    this.imagearr=[
-                  "/assets/maths/numberCount/0.png",
-                  "/assets/maths/numberCount/1.png"
-                  ,"/assets/maths/numberCount/2.png",
-                  "/assets/maths/numberCount/3.png",
-                  "/assets/maths/numberCount/4.png",
-                  "/assets/maths/numberCount/5.png",
-                  "/assets/maths/numberCount/6.png",
-                  "/assets/maths/numberCount/7.png",
-                  "/assets/maths/numberCount/8.png",
-                  "/assets/maths/numberCount/9.png"]
-      this.currentImage= this.imagearr[this.currentNumber]
-      let audio = new Audio();
-      audio.src = count[this.currentNumber];
-      audio.load();
-      audio.play();
+  imagearr: string[] = [];
+  currentNumber  = 0;
+  currentImage   = '';
+  secondImage    = '';
+  animTrigger    = 0;
+
+  showCelebration = false;
+  confettiPieces: any[] = [];
+  bgBubbles:      any[] = [];
+
+  // Dot colors for counting visualization
+  dotColors = ['#f03e3e','#f76707','#f59f00','#2f9e44','#1c7ed6','#7048e8','#e64980','#0ca678','#e67700','#862e9c'];
+
+  constructor(private location: Location) {}
+
+  ngOnInit() {
+    this.imagearr = Array.from({ length: 10 }, (_, i) =>
+      `/assets/maths/numberCount/${i}.png`
+    );
+    this.buildBubbles();
+    this.setNumber(0);
   }
 
+  goBack() { this.location.back(); }
 
-  playAudio(){
-    let audio = new Audio();
-    audio.src = "/assets/sounds/next.mp3";
-    audio.load();
-    audio.play();
+  get progress() { return Math.round((this.currentNumber / 100) * 100); }
+
+  // Array of length = currentNumber for counting dots
+  get countingDots() { return Array.from({ length: Math.min(this.currentNumber, 20) }); }
+  get showDots()     { return this.currentNumber <= 20; }
+  get dotColor()     { return this.dotColors[this.currentNumber % this.dotColors.length]; }
+
+  buildBubbles() {
+    const cols = ['#ffd6e0','#c3fae8','#d0ebff','#fff3bf','#e5dbff','#ffecd2'];
+    this.bgBubbles = Array.from({ length: 12 }, () => ({
+      left:     `${Math.random() * 95}%`,
+      size:     `${40 + Math.random() * 55}px`,
+      color:    cols[Math.floor(Math.random() * cols.length)],
+      duration: `${5 + Math.random() * 7}s`,
+      delay:    `${Math.random() * 5}s`,
+    }));
   }
 
+  setNumber(n: number) {
+    this.currentNumber = n;
+    this.animTrigger++;
 
-  next(num:number)
-  {
-    this.animateNumber = true;
-    setTimeout(() => this.animateNumber = false, 600);
-    
-    // Show celebration at milestones
-    if ((this.currentNumber + 1) % 10 === 0 && this.currentNumber < 100) {
-      this.showCelebration = true;
-      setTimeout(() => this.showCelebration = false, 2000);
-    }
-    
-    let audio = new Audio();
-    this.currentNumber = this.currentNumber+1
-    if(this.currentNumber<10)
-    {
-      this.currentImage= this.imagearr[this.currentNumber];
-      //audio.src = "/assets/sounds/maths/one.mp3";
-      console.log(count[this.currentNumber]);
-      audio.src = count[this.currentNumber];
-      audio.load();
-      audio.play();
-      //alert(count[this.currentNumber]);
-
-    }else{
-      var digits = this.currentNumber.toString().split('');
-      var realDigits = digits.map(Number)
-      
-      this.currentImage= this.imagearr[realDigits[0]]
-      this.secondImage= this.imagearr[realDigits[1]]
-      if(num+1>=10  && num+1<21)
-      {
-        let audio = new Audio();
-        audio.src = count[num+1];
-        audio.load();
-        audio.play();
-      }
-      else if(num+1 > 20)
-      {
-        //console.log(realDigits[0]*10)
-        //alert(count[realDigits[0]*10);
-        let audio1 = new Audio();
-        audio1.src = count[realDigits[0]*10];
-        audio1.load();
-        audio1.play();
-
-        if(num+1 <50)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },450)
-        }
-        else if(num+1 >50 &&  num+1 <60)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },600)
-        }else if(num+1 >60 &&  num+1 <70)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        else if(num+1 >70 &&  num+1 < 80)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        else if(num+1 >80 &&  num+1<90)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        else if(num+1 >90 &&  num+1<100)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        
-      }
-      
-      
-    }
-    
-    //alert(this.currentNumber)
-  }
-
-  previous(num:number)
-  {
-    this.animateNumber = true;
-    setTimeout(() => this.animateNumber = false, 600);
-    
-    this.currentNumber = this.currentNumber-1
-    if(this.currentNumber<10)
-    {
-      let audio = new Audio();
-      this.currentImage= this.imagearr[this.currentNumber]
-      audio.src = count[this.currentNumber];
-      audio.load();
-      audio.play();
-    }else{
-      var digits = this.currentNumber.toString().split('');
-      var realDigits = digits.map(Number)
-      
-      this.currentImage= this.imagearr[realDigits[0]]
-      this.secondImage= this.imagearr[realDigits[1]]
-      if(num+1>=10  && num+1<21)
-      {
-        let audio = new Audio();
-        audio.src = count[num+1];
-        audio.load();
-        audio.play();
-      }
-      else if(num+1 > 20)
-      {
-        //console.log(realDigits[0]*10)
-        //alert(count[realDigits[0]*10);
-        let audio1 = new Audio();
-        audio1.src = count[realDigits[0]*10];
-        audio1.load();
-        audio1.play();
-
-        if(num+1 <50)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },450)
-        }
-        else if(num+1 >50 &&  num+1 <60)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },600)
-        }else if(num+1 >60 &&  num+1 <70)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        else if(num+1 >70 &&  num+1 < 80)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        else if(num+1 >80 &&  num+1<90)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        else if(num+1 >90 &&  num+1<100)
-        {
-          setTimeout(function(){
-            let audio2 = new Audio();
-          audio2.src = count[realDigits[1]];
-          audio2.load();
-          audio2.play();
-          },700)
-        }
-        
-      }
-      
-
-    }
-    
-    //alert(this.currentNumber)
-  }
-  
-  // getImage(num:number)
-  // {
-
-  //   return this.imagearr[this.currentNumber]
-  // }
-
-    getImage(num:number): Observable<string> {
-      return this.imagearr[num]
+    if (n < 10) {
+      this.currentImage = this.imagearr[n];
+      this.secondImage  = '';
+    } else {
+      const digits = n.toString().split('').map(Number);
+      this.currentImage = this.imagearr[digits[0]];
+      this.secondImage  = this.imagearr[digits[1]];
     }
 
+    this.playCountSound(n);
+  }
 
-  
-    // setLanguage(i){
-    //   console.log(i);
-    //   console.log(this.speechData.voices[i].lang + this.speechData.voices[i].name);
-    //   this.speech.setLanguage(this.speechData.voices[i].lang);
-    //   this.speech.setVoice(this.speechData.voices[i].name);
-    // }
-  
+  navigate(dir: 1 | -1) {
+    const next = this.currentNumber + dir;
+    if (next < 0 || next > 100) return;
+    this.setNumber(next);
+    if (next > 0 && next % 10 === 0) { this.celebrate(); }
+  }
 
- }
+  onNumberClick() { this.playCountSound(this.currentNumber); }
+
+  celebrate() {
+    this.launchConfetti();
+    this.showCelebration = true;
+    setTimeout(() => (this.showCelebration = false), 2400);
+  }
+
+  launchConfetti() {
+    const colors = ['#f03e3e','#f76707','#f59f00','#2f9e44','#1c7ed6','#7048e8','#e64980'];
+    this.confettiPieces = Array.from({ length: 50 }, () => ({
+      left:     `${Math.random() * 100}%`,
+      color:    colors[Math.floor(Math.random() * colors.length)],
+      delay:    `${Math.random() * 0.5}s`,
+      duration: `${0.9 + Math.random() * 1}s`,
+      size:     `${8 + Math.random() * 10}px`,
+      round:    Math.random() > 0.5 ? '50%' : '3px',
+    }));
+  }
+
+  private playCountSound(n: number) {
+    if (n < 21) {
+      this.playAudio(count[n]);
+      return;
+    }
+    const digits = n.toString().split('').map(Number);
+    this.playAudio(count[digits[0] * 10]);
+    if (digits[1] > 0) {
+      setTimeout(() => this.playAudio(count[digits[1]]), 600);
+    }
+  }
+
+  private playAudio(src: string) {
+    if (!src) return;
+    const a = new Audio(src);
+    a.load();
+    a.play().catch(() => {});
+  }
+}

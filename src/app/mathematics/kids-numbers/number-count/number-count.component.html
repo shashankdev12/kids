@@ -1,49 +1,104 @@
 <div id="main">
-  <!-- Celebration overlay -->
-  <div class="celebration-overlay" *ngIf="showCelebration">
-    <div class="star star1">⭐</div>
-    <div class="star star2">🌟</div>
-    <div class="star star3">✨</div>
-    <div class="star star4">⭐</div>
-    <div class="star star5">🌟</div>
-    <div class="star star6">✨</div>
-    <div class="celebration-text">Great Job! 🎉</div>
+
+  <!-- Bubbles -->
+  <div class="bg-bubbles">
+    <span *ngFor="let b of bgBubbles" class="bubble"
+      [style.left]="b.left" [style.width]="b.size" [style.height]="b.size"
+      [style.background]="b.color" [style.animation-duration]="b.duration"
+      [style.animation-delay]="b.delay"></span>
   </div>
 
-  <div class="row">
-    <!-- Number display area with animation -->
-    <div class="bottom-left" [class.animate-bounce]="animateNumber" *ngIf="currentNumber<10">    
-      <div class="number-container">
-        <img [src]="currentImage" width="30%" class="middle number-image">
-      </div>
-    </div>
-    
-    <div class="bottom-left" [class.animate-bounce]="animateNumber" *ngIf="currentNumber>9">    
-      <div class="number-container">
-        <img [src]="currentImage" width="30%" class="first number-image">
-        <img [src]="secondImage" width="30%" class="second number-image">
-      </div>
-    </div>
-    
-    <!-- Back button with hover effect -->
-    <div class="top-left">
-      <a href="/number-dashboard" class="btn-back">
-        <img src="/assets/common/back.png" (click)="playAudio()" width="6%" class="btn-icon"/>
-      </a>
-    </div>
-    
-    <!-- Previous button with animation -->
-    <div class="previous btn-nav" (click)="previous(currentNumber); playAudio()" *ngIf="currentNumber>0">
-      <div class="btn-circle btn-circle-left">
-        <img src="/assets/common/left-arrow.png" width="14%" class="arrow-icon"/>
-      </div>
-    </div>
+  <!-- Floaters -->
+  <div class="floater f1">🔢</div>
+  <div class="floater f2">⭐</div>
+  <div class="floater f3">🎈</div>
+  <div class="floater f4">🌟</div>
 
-    <!-- Next button with animation -->
-    <div class="next btn-nav" (click)="next(currentNumber); playAudio()" *ngIf="currentNumber<100">
-      <div class="btn-circle btn-circle-right">
-        <img src="/assets/common/right-arrow.png" width="50%" class="arrow-icon"/>
-      </div>
+  <!-- Confetti -->
+  <div class="confetti-wrap" *ngIf="showCelebration">
+    <div *ngFor="let p of confettiPieces" class="conf"
+      [style.left]="p.left" [style.background]="p.color"
+      [style.animation-duration]="p.duration" [style.animation-delay]="p.delay"
+      [style.width]="p.size" [style.height]="p.size"
+      [style.border-radius]="p.round"></div>
+  </div>
+
+  <!-- Celebration banner -->
+  <div class="celebrate-banner" *ngIf="showCelebration" [@bannerAnim]>
+    🎉 Awesome counting!
+  </div>
+
+  <!-- Portrait rotate prompt -->
+  <div class="rotate-overlay">
+    <div class="rotate-card">
+      <div class="rotate-icon">📱➡🔄</div>
+      <div class="rotate-text">Rotate to landscape for the best experience!</div>
     </div>
   </div>
+
+  <!-- ── Landscape layout ── -->
+  <div class="landscape-wrap">
+
+    <!-- Top bar -->
+    <div class="top-bar">
+      <button class="back-btn" (click)="goBack()" aria-label="Go back">‹ Back</button>
+      <div class="page-title">🔢 Count with Me!</div>
+      <div class="counter-pill">{{ currentNumber }} / 100</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="progress"
+        [style.background]="dotColor"></div>
+    </div>
+
+    <!-- Main row -->
+    <div class="main-row">
+
+      <!-- Prev -->
+      <button class="nav-btn nav-prev" (click)="navigate(-1)"
+        [disabled]="currentNumber === 0" aria-label="Previous">‹</button>
+
+      <!-- Centre card -->
+      <div class="centre-card">
+
+        <!-- Number image -->
+        <div class="num-img-row" (click)="onNumberClick()"
+          role="button" [attr.aria-label]="'Tap to hear ' + currentNumber">
+          <img [@numAnim]="animTrigger"
+            [src]="currentImage" [alt]="currentNumber.toString()" class="num-img">
+          <img *ngIf="secondImage" [@numAnim]="animTrigger"
+            [src]="secondImage" [alt]="currentNumber.toString()" class="num-img">
+          <span class="tap-hint">👆 Tap!</span>
+        </div>
+
+        <!-- Big number badge -->
+        <div class="num-badge" [style.background]="dotColor">
+          {{ currentNumber }}
+        </div>
+
+        <!-- Counting dots (shown for 1–20) -->
+        <div class="dots-wrap" *ngIf="showDots && currentNumber > 0">
+          <div *ngFor="let d of countingDots; let i = index"
+            class="count-dot" [@dotAnim]
+            [style.background]="dotColor"
+            [style.animation-delay.ms]="i * 60">
+          </div>
+        </div>
+
+        <!-- For > 20 show a simple label -->
+        <div class="big-count-label" *ngIf="!showDots" [style.color]="dotColor">
+          {{ currentNumber }} objects!
+        </div>
+
+      </div>
+
+      <!-- Next -->
+      <button class="nav-btn nav-next" (click)="navigate(1)"
+        [disabled]="currentNumber >= 100" aria-label="Next">›</button>
+
+    </div>
+
+  </div>
+
 </div>

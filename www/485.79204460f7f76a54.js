@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkkids=self.webpackChunkkids||[]).push([[485],{485:(t,s,e)=>{e.r(s),e.d(s,{SplashScreenWeb:()=>_});var n=e(861),r=e(726);class _ extends r.Uw{show(o){return(0,n.Z)(function*(){})()}hide(o){return(0,n.Z)(function*(){})()}}}}]);

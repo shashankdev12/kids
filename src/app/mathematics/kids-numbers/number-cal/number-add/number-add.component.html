@@ -1,32 +1,104 @@
-<div  id="main">
-    <div class="row">
-      <img src="/assets/common/background/sun.png" width="15%" class="sun">
-        <!-- <div id="pot"> -->
-          <img src="/assets/common/background/clouds.png" width="15%" class="cloud">
-        <!-- </div>     -->
-      <div class="bottom-left">    
-        <img [src]="Image1" width="15%" class="first">
-        <img src="/assets/maths/numberCount/plus.png" width="7%" class="plus">
-        <img [src]="Image2" width="15%" class="second">
-        <img src="/assets/maths/numberCount/equals.png" width="7%" class="equals">
+<div id="main">
 
-        <img [src]="Image3" width="15%" class="third" *ngIf="sum<10">
-        <img [src]="Image3" width="15%" class="third" *ngIf="sum>9">
-        <img [src]="Image4" width="15%" class="forth" *ngIf="sum>9">
-      </div>
-  
-      <div class="top-left">
+  <!-- Animated background bubbles -->
+  <div class="bg-bubbles">
+    <span *ngFor="let b of bgBubbles" class="bubble"
+      [style.left]="b.left" [style.width]="b.size" [style.height]="b.size"
+      [style.background]="b.color" [style.animation-duration]="b.duration"
+      [style.animation-delay]="b.delay"></span>
+  </div>
 
-        <img src="/assets/common/back.png" (click)="ref.play()" width="6%"/>
+  <!-- Floating emoji characters (hidden on tiny screens via CSS) -->
+  <div class="floater" style="left:3%;top:20%;animation-delay:0s">🦄</div>
+  <div class="floater" style="left:87%;top:22%;animation-delay:0.8s">🐸</div>
+  <div class="floater" style="left:3%;top:68%;animation-delay:1.4s">🌈</div>
+  <div class="floater" style="left:88%;top:70%;animation-delay:0.3s">⭐</div>
+  <div class="floater" style="left:46%;top:90%;animation-delay:1s">🎈</div>
+
+  <!-- Score bar -->
+  <div class="score-bar">
+    <button class="back-btn" (click)="goBack()" aria-label="Go back">
+      <span class="back-arrow">‹</span> Back
+    </button>
+    <div class="score-pill">⭐ <span>{{ score }}</span></div>
+    <div class="level-pill">Level {{ level }}</div>
+    <div class="streak-pill" *ngIf="streak >= 2" [@streakPop]>🔥 ×{{ streak }}</div>
+  </div>
+
+  <!-- Progress dots -->
+  <div class="progress-dots">
+    <span *ngFor="let q of progressDots; let i=index"
+      class="dot" [class.done]="i < score % 5" [class.active]="i === score % 5"></span>
+  </div>
+
+  <!-- Confetti -->
+  <div class="confetti-wrap" *ngIf="showCelebration">
+    <div *ngFor="let p of confettiPieces" class="conf"
+      [style.left]="p.left" [style.background]="p.color"
+      [style.animation-duration]="p.duration" [style.animation-delay]="p.delay"
+      [style.width]="p.size" [style.height]="p.size"
+      [style.border-radius]="p.round"></div>
+  </div>
+
+  <!-- Celebration banner -->
+  <div class="celebrate-banner" *ngIf="showCelebration" [@bannerAnim]>
+    <span *ngIf="streak >= 3">🔥 {{ streak }} in a row! Amazing!</span>
+    <span *ngIf="streak === 2">🎉 Keep it up!</span>
+    <span *ngIf="streak < 2">🌟 Correct! Well done!</span>
+  </div>
+
+  <!-- Wrong shake banner -->
+  <div class="wrong-banner" *ngIf="showWrong" [@shakeBanner]>
+    😅 Not quite! The answer is <strong>{{ sum }}</strong>
+  </div>
+
+  <!-- Question card -->
+  <div class="q-card" [@cardSlide]="cardState">
+    <div class="equation">
+
+      <!-- Number 1 -->
+      <div class="num-tile" [style.--c]="colors[number1 % colors.length]">
+        <span class="big-num">{{ number1 }}</span>
       </div>
-      <audio #ref src="/assets/sounds/next.mp3"></audio>
-  
-      <div class="previous" (click)="previous(currentNumber)" *ngIf="currentNumber>0">
-        <img src="/assets/common/left-arrow.png" (click)="ref.play()" width="6%"/>
+
+      <div class="op-sign">+</div>
+
+      <!-- Number 2 -->
+      <div class="num-tile" [style.--c]="colors[number2 % colors.length]">
+        <span class="big-num">{{ number2 }}</span>
       </div>
-  
-      <div class="next" (click)="next(currentNumber)" *ngIf="currentNumber<100">
-        <img src="/assets/common/right-arrow.png" (click)="ref.play()" width="50%"/>
+
+      <div class="op-sign">=</div>
+
+      <!-- Answer slot -->
+      <div class="ans-slot" [class.revealed]="selectedAnswer !== null">
+        <span class="big-num wobble" *ngIf="selectedAnswer === null">?</span>
+        <span class="big-num ans-reveal" *ngIf="selectedAnswer !== null"
+          [style.color]="isCorrect ? '#2f9e44' : '#c92a2a'">{{ sum }}</span>
       </div>
+
     </div>
   </div>
+
+  <!-- Choice buttons -->
+  <div class="choices">
+    <button
+      *ngFor="let c of choices; let i=index"
+      class="choice"
+      [class.correct-choice]="selectedAnswer !== null && c === sum"
+      [class.wrong-choice]="selectedAnswer === c && c !== sum"
+      [class.idle]="selectedAnswer === null"
+      [style.--cc]="choiceColors[i]"
+      [disabled]="selectedAnswer !== null"
+      (click)="choose(c)"
+    >
+      <span class="choice-num">{{ c }}</span>
+    </button>
+  </div>
+
+  <!-- Next button -->
+  <button class="next-btn" *ngIf="selectedAnswer !== null" [@nextBtnAnim] (click)="next()">
+    Next ➜
+  </button>
+
+</div>
